@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.maharu.bms_back.repository.TransactionRepository">
+    <select id="getLatestTransactionId" resultType="int">
+        SELECT COALESCE(MAX(transaction_id), 0)
+        FROM
+        TRANSACTION
+    </select>
+    <insert id="registerTransaction" parameterType="com.maharu.bms_back.entity.TransactionEntity">
+        INSERT INTO TRANSACTION
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            transaction_id,
+            transaction_date,
+            transaction_type,
+            amount,
+            payment_type,
+            description
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            #{transactionId, jdbcType=INTEGER},
+            #{transactionDate, jdbcType=DATE},
+            #{transactionType, jdbcType=SMALLINT},
+            #{amount, jdbcType=INTEGER},
+            #{paymentType, jdbcType=SMALLINT},
+            #{description, jdbcType=VARCHAR}
+        </trim>
+    </insert>
+</mapper>
