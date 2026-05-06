@@ -93,6 +93,11 @@
 			<version>4.0.15</version>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.junit.platform</groupId>
+			<artifactId>junit-platform-launcher</artifactId>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -152,6 +157,9 @@
 				<executions>
 					<execution>
 						<goals>
+							<goal>addSources</goal>
+							<goal>addTestSources</goal>
+							<goal>compile</goal>
 							<goal>compileTests</goal>
 						</goals>
 					</execution>
@@ -162,6 +170,7 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.2.5</version>
 				<configuration>
+					<useModulePath>false</useModulePath>
 					<includes>
 						<include>**/*Test.java</include>
 						<include>**/*Spec.groovy</include>
