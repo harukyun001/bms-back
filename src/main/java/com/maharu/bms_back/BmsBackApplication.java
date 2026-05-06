@@ -21,6 +21,7 @@ public class BmsBackApplication {
 	public static void main(String[] args) {
 		logger.info("Starting BmsBackApplication...");
 		SpringApplication.run(BmsBackApplication.class, args);
+		logger.info("Closing BmsBackApplication...");
 	}
 
 }

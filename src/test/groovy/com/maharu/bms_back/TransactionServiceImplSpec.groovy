@@ -11,7 +11,7 @@ import java.time.LocalDate
 class TransactionServiceImplSpec extends Specification {
 
     TransactionServiceImpl transactionServiceImpl
-    TransactionRepository transactionRepository
+    TransactionRepository transactionRepositoryx
 
     def setup() {
         transactionServiceImpl = new TransactionServiceImpl()
