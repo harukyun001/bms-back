@@ -3,32 +3,20 @@ package com.maharu.bms_back
 import com.maharu.bms_back.entity.TransactionEntity
 import com.maharu.bms_back.repository.TransactionRepository
 import com.maharu.bms_back.request.RegisterTransactionRequest
-import com.maharu.bms_back.response.RegisterTransactionResponse
 import com.maharu.bms_back.service.Impl.TransactionServiceImpl
-import com.maharu.bms_back.service.TransactionService
-import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.test.context.ContextConfiguration
 import spock.lang.Specification
-import spock.mock.DetachedMockFactory
 
-import java.math.BigDecimal
 import java.time.LocalDate
 
-@SpringBootTest
-@ContextConfiguration(classes = [BmsBackApplication])
 class TransactionServiceImplSpec extends Specification {
 
-    @Autowired
-    TransactionService transactionService
-
-    DetachedMockFactory detachedMockFactory = new DetachedMockFactory()
-
-    TransactionRepository transactionRepository = detachedMockFactory.Mock(TransactionRepository)
+    TransactionServiceImpl transactionServiceImpl
+    TransactionRepository transactionRepository
 
     def setup() {
-        // Replace the real repository with mock in the service
-        ((TransactionServiceImpl) transactionService).transactionRepository = transactionRepository
+        transactionServiceImpl = new TransactionServiceImpl()
+        transactionRepository = Mock()
+        transactionServiceImpl.transactionRepository = transactionRepository
     }
 
     def "should register transaction successfully"() {
@@ -45,7 +33,7 @@ class TransactionServiceImplSpec extends Specification {
         transactionRepository.registerTransaction(_ as TransactionEntity) >> 1
 
         when: "registering the transaction"
-        def response = transactionService.registerTransaction(request)
+        def response = transactionServiceImpl.registerTransaction(request)
 
         then: "response should indicate success"
         response.status == 200
@@ -66,7 +54,7 @@ class TransactionServiceImplSpec extends Specification {
         transactionRepository.registerTransaction(_ as TransactionEntity) >> 0
 
         when: "registering the transaction"
-        def response = transactionService.registerTransaction(request)
+        def response = transactionServiceImpl.registerTransaction(request)
 
         then: "response should indicate failure"
         response.status == 500
@@ -91,7 +79,7 @@ class TransactionServiceImplSpec extends Specification {
         }
 
         when: "registering the transaction"
-        transactionService.registerTransaction(request)
+        transactionServiceImpl.registerTransaction(request)
 
         then: "entity should be mapped correctly"
         capturedEntity.transactionDate == request.transactionDate
